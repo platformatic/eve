@@ -27,7 +27,8 @@
   ],
   "lockFileMaintenance": {
     "enabled": true,
-    "automerge": true
+    "automerge": true,
+    "minimumReleaseAge": null
   },
   "timezone": "Europe/Rome",
   "schedule": [
