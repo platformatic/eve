@@ -14,7 +14,7 @@
     "url": "https://github.com/platformatic/eve/issues"
   },
   "private": false,
-  "packageManager": "pnpm@12.11.2",
+  "packageManager": "pnpm@12.29.0",
   "files": [
     "dist",
     "LICENSE",
