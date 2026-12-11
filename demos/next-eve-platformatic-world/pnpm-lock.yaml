@@ -16,10 +16,10 @@ importers:
         version: 3.81.0
       '@platformatic/world':
         specifier: ^0.14.0
-        version: 0.14.4(@workflow/world@4.5.2)
+        version: 0.14.4(@workflow/world@5.4.4)
       '@workflow/world':
-        specifier: ^4.5.0
-        version: 4.5.2
+        specifier: ^5.0.0
+        version: 5.4.4
       ai:
         specifier: ^7.0.137
         version: 7.1.4(zod@4.6.7)
@@ -1016,8 +1016,11 @@ packages:
   '@workflow/serde@4.1.0':
     resolution: {integrity: sha512-pav4F2BoirECWR7Nf1TKt+2eETcBj7jj4cBefQ8VXQCA6NPkaKeLfj/zMgi+3zYV5ZIBT4GuUiphsj0/b9hPQQ==}
 
-  '@workflow/world@4.5.2':
-    resolution: {integrity: sha512-jbPz/D85JtoqZFe/j/+5oEMjH/wttZeLdpWz4L2mo6xLwths2R91fGlLK9031W4y+0esl+DDGnKvGDK4cAPMpA==}
+  '@workflow/utils@5.2.1':
+    resolution: {integrity: sha512-XGNgQ0jhNZOU7v7ncUjgVIkw12gwIu6XaKvJe4dOmhHu2Lyu1+Q7Wne/kKyVB6qogpaQENwZb8JB1Tc3QyMaRw==}
+
+  '@workflow/world@5.4.4':
+    resolution: {integrity: sha512-gbK/KObJR0E1l4lFF7dI0qKTfGkvbi/Ou6NtHaG5kztxza5b4sQQzDF5ijvv2y3+yI5rkpCqbY3hLCQAVn+CGg==}
 
   abstract-logging@2.0.1:
     resolution: {integrity: sha512-2BjRTZxTPvheOvGbBslFSYOUkr+SjPtOnrLP33f+VIWLzezQpZcqVg7ja3L4dBXmzzgwT+a029jRx5PCi3JuiA==}
@@ -2773,10 +2776,10 @@ snapshots:
 
   '@platformatic/undici-cache-memory@0.9.0': {}
 
-  '@platformatic/world@0.14.4(@workflow/world@4.5.2)':
+  '@platformatic/world@0.14.4(@workflow/world@5.4.4)':
     dependencies:
       '@platformatic/globals': 3.81.0
-      '@workflow/world': 4.5.2
+      '@workflow/world': 5.4.4
       cbor-x: 1.6.8
       undici: 8.14.1
 
@@ -2882,8 +2885,13 @@ snapshots:
 
   '@workflow/serde@4.1.0': {}
 
-  '@workflow/world@4.5.2':
+  '@workflow/utils@5.2.1':
     dependencies:
+      ms: 2.1.3
+
+  '@workflow/world@5.4.4':
+    dependencies:
+      '@workflow/utils': 5.2.1
       ulid: 3.0.2
       zod: 4.6.7
 
