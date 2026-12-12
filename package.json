@@ -50,7 +50,7 @@
     "cleaner-spec-reporter": "^2.0.1",
     "eslint": "^10.12.0",
     "eslint-plugin-prettier": "^5.5.7",
-    "eve": "^0.79.2",
+    "eve": "^1.0.0",
     "neostandard": "0.14.2",
     "prettier": "^3.9.10",
     "prettier-plugin-space-before-function-paren": "^0.1.0",
