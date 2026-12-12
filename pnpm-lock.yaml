@@ -196,7 +196,7 @@ importers:
         version: 8.20.0
       light-my-request:
         specifier: ^6.8.0
-        version: 6.8.2
+        version: 6.8.3
       semver:
         specifier: ^7.8.5
         version: 7.8.6
@@ -2276,8 +2276,8 @@ packages:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
     engines: {node: '>= 0.8.0'}
 
-  light-my-request@6.8.2:
-    resolution: {integrity: sha512-UMyYIDakqRSHUJLYsXZjTrJ0wQbln/LdelYjRXK2bcuvyvXKnP6HmikTSbgho+zYXqk2rW0SqF4jHtdqkeoqyg==}
+  light-my-request@6.8.3:
+    resolution: {integrity: sha512-/r+5f5uKHEUtHMG+JaQYSdqzIUEWp+8vLrPQ6DJtmN2875cG4uxPuN1suDgJQlleA9hU+WGtNAYwqLo6JKuqdQ==}
 
   light-my-request@7.0.1:
     resolution: {integrity: sha512-7wluy3oZVQYVa7CY8i//JNfQEPytSNwNgi/5oARYX8ZfgaX+IjkQSSK1Ph1K0EAFywJuTQaVN6Yk2TENec4e8Q==}
@@ -4587,7 +4587,7 @@ snapshots:
       avvio: 9.3.1
       fast-json-stringify: 7.4.1
       find-my-way: 9.10.2
-      light-my-request: 6.8.2
+      light-my-request: 6.8.3
       pino: 10.4.0
       process-warning: 5.1.1
       rfdc: 1.4.1
@@ -4845,7 +4845,7 @@ snapshots:
       prelude-ls: 1.2.1
       type-check: 0.4.0
 
-  light-my-request@6.8.2:
+  light-my-request@6.8.3:
     dependencies:
       '@fastify/deepmerge': 3.2.4
       cookie: 2.0.2
@@ -5440,7 +5440,7 @@ snapshots:
     dependencies:
       fastq: 1.20.3
       hyperid: 4.0.0
-      light-my-request: 6.8.2
+      light-my-request: 6.8.3
       undici: 7.30.5
 
   undici-types@8.9.0: {}
