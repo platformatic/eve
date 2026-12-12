@@ -13,7 +13,7 @@
     "@platformatic/eve": "link:../..",
     "@platformatic/runtime": "^3.72.0",
     "@platformatic/world": "^0.14.0",
-    "@workflow/world": "^4.5.0",
+    "@workflow/world": "^5.0.0",
     "eve": "^0.79.2",
     "wattpm": "^3.72.0",
     "zod": "^4.6.5"
