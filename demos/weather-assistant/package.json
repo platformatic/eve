@@ -24,7 +24,7 @@
   },
   "devDependencies": {
     "ai": "^7.0.137",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.0"
   },
   "engines": {
     "node": ">=24"

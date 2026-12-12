@@ -54,7 +54,7 @@
     "neostandard": "0.14.2",
     "prettier": "^3.9.10",
     "prettier-plugin-space-before-function-paren": "^0.1.0",
-    "typescript": "~6.0.3",
+    "typescript": "~7.0.0",
     "undici": "^8.12.2"
   },
   "engines": {
