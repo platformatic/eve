@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@platformatic/eve": "link:../..",
-    "eve": "^0.79.2",
+    "eve": "^1.0.0",
     "wattpm": "^3.72.0",
     "zod": "^4.6.5"
   },
