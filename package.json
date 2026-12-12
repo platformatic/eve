@@ -39,7 +39,7 @@
     "@platformatic/basic": "^3.72.0",
     "@platformatic/foundation": "^3.72.0",
     "ajv": "^8.20.0",
-    "light-my-request": "^6.8.0",
+    "light-my-request": "^7.0.0",
     "semver": "^7.8.5"
   },
   "devDependencies": {
