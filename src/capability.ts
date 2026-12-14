@@ -21,7 +21,14 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { pathToFileURL } from 'node:url'
 import type { PlatformaticEveConfig } from './config.ts'
 import { version } from './schema.ts'
-import type { DevelopmentServer, EveNitroHost, EvePrewarm, InjectOptions, OriginalEnvironment } from './types.ts'
+import type {
+  DevelopmentServer,
+  EveDevelopment,
+  EveNitroHost,
+  EvePrewarm,
+  InjectOptions,
+  OriginalEnvironment
+} from './types.ts'
 
 const BaseCapability = PlatformaticBaseCapability as unknown as new (
   type: string,
@@ -30,6 +37,8 @@ const BaseCapability = PlatformaticBaseCapability as unknown as new (
   config: PlatformaticEveConfig,
   context?: BaseOptions<BaseContext> | object
 ) => any
+
+const AGENT_ENTRY_PREFIX = 'export const agentEntry = createAgentEntry('
 
 export class EveCapability extends BaseCapability {
   #eve?: string
@@ -138,14 +147,19 @@ export class EveCapability extends BaseCapability {
   async #logWorkflowWorld (): Promise<void> {
     const logger = this.logger as { info: (arg: object, message: string) => void }
     const outputDirectory = resolvePath(this.root, this.config.eve?.outputDirectory ?? '.output')
-    const manifestPath = resolvePath(outputDirectory, '.eve/compile/compiled-agent-manifest.json')
+    const entryPath = resolvePath(outputDirectory, '.eve/compile/agent-entry.mjs')
 
     let world: string | undefined
     try {
-      const manifest = JSON.parse(await readFile(manifestPath, 'utf-8'))
-      world = manifest?.config?.experimental?.workflow?.world
+      // The compiled entry imports the authored agent, so read its embedded
+      // metadata as data instead of evaluating the module.
+      const source = await readFile(entryPath, 'utf-8')
+      const start = source.indexOf(AGENT_ENTRY_PREFIX)
+      const statement = source.slice(start + AGENT_ENTRY_PREFIX.length, source.indexOf('\n', start))
+      const entry = JSON.parse(statement.slice(0, statement.lastIndexOf(')')))
+      world = entry.hostMetadata.workflowWorld
     } catch {
-      // No manifest (custom build, older eve): nothing reliable to report.
+      // No readable entry (custom build, different eve): nothing reliable to report.
       return
     }
 
@@ -232,14 +246,14 @@ export class EveCapability extends BaseCapability {
   /* c8 ignore stop - hard to test */
 
   async #startDevelopment (): Promise<void> {
-    const { createDevelopmentServer } = await this.#importEveNitroHost()
+    const { createInProcessDevelopmentServer } = await this.#importEveDevelopment()
     /* c8 ignore next - else */
     let { hostname, port } = (this.serverConfig as { hostname?: string; port?: number | string }) ?? {}
     hostname ||= '127.0.0.1'
     port ||= 0
     const numericPort = typeof port === 'string' ? Number(port) : port
 
-    this.#developmentServer = createDevelopmentServer(this.root, {
+    this.#developmentServer = createInProcessDevelopmentServer(this.root, {
       existing: 'reject',
       host: hostname,
       port: numericPort
@@ -409,8 +423,12 @@ export class EveCapability extends BaseCapability {
     return import(pathToFileURL(resolvePath(this.#eve!, 'dist', 'src', 'internal', 'nitro', 'host.js')).href)
   }
 
+  async #importEveDevelopment (): Promise<EveDevelopment> {
+    return import(pathToFileURL(resolvePath(this.#eve!, 'dist', 'src', 'cli', 'dev', 'in-process-dev.js')).href)
+  }
+
   async #importEvePrewarm (): Promise<EvePrewarm> {
-    return import(pathToFileURL(resolvePath(this.#eve!, 'dist', 'src', 'execution', 'sandbox', 'prewarm.js')).href)
+    return import(pathToFileURL(resolvePath(this.#eve!, 'dist', 'src', 'runtime', 'sandbox', 'prewarm.js')).href)
   }
 
   async #importEveCompiledArtifactsSource (): Promise<Pick<EvePrewarm, 'createDiskRuntimeCompiledArtifactsSource'>> {

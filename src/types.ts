@@ -16,7 +16,10 @@ export interface EveApplicationBuildOptions {
 
 export interface EveNitroHost {
   buildApplication: (root: string, options: EveApplicationBuildOptions) => Promise<string>
-  createDevelopmentServer: (
+}
+
+export interface EveDevelopment {
+  createInProcessDevelopmentServer: (
     root: string,
     options: { existing: 'reject'; host: string; port: number }
   ) => DevelopmentServer
