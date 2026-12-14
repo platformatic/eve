@@ -1,5 +1,5 @@
 import { equal, rejects } from 'node:assert'
-import { mkdir } from 'node:fs/promises'
+import { rm } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { test } from 'node:test'
 import { EveCapability } from '../src/index.ts'
@@ -48,7 +48,10 @@ test('initializes application base path metadata', async t => {
 test('cancels production listener when loading built server fails', async t => {
   const root = await createTemporaryDirectory(t)
   await prepareEveApplication(root)
-  await mkdir(resolve(root, '.output'), { recursive: true })
+
+  const buildCapability = await createApplication(root, {}, { isProduction: true })
+  await runWithSilentOutput(() => buildCapability.build())
+  await rm(resolve(root, '.output/server/index.mjs'))
 
   const capability = await createApplication(
     root,
@@ -58,6 +61,6 @@ test('cancels production listener when loading built server fails', async t => {
 
   await rejects(
     runWithSilentOutput(() => capability.start({ listen: true })),
-    /ENOENT/
+    /ERR_MODULE_NOT_FOUND/
   )
 })
